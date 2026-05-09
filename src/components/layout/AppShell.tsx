@@ -44,9 +44,10 @@ export const AppShell = ({ activeView, onNavigate, children }: AppShellProps) =>
             <span className="grid h-12 w-12 place-items-center rounded-md border border-br-green/35 bg-br-green/10 text-br-green shadow-green">
               <FolderLock size={23} />
             </span>
-            <span>
-              <span className="block font-display text-xl font-semibold text-br-white">{BRAND.productName}</span>
-              <span className="block text-xs text-br-silver">{BRAND.studioName}</span>
+            <span className="flex min-h-12 items-center">
+              <span className="block font-display text-xl font-semibold leading-none text-br-white">
+                {BRAND.productName}
+              </span>
             </span>
           </button>
           <img
