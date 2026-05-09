@@ -1,0 +1,57 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    min-width: 320px;
+    margin: 0;
+    background: #05070a;
+    font-family: "Inter", system-ui, sans-serif;
+  }
+
+  * {
+    letter-spacing: 0;
+  }
+
+  ::selection {
+    background: rgba(0, 212, 255, 0.28);
+    color: #f2f7fa;
+  }
+}
+
+@layer utilities {
+  .bg-app-surface {
+    background-image:
+      linear-gradient(180deg, rgba(5, 7, 10, 0.32), rgba(5, 7, 10, 0.96)),
+      url("/brand/backgrounds/cyan-grid-background.svg"),
+      url("/brand/backgrounds/dark-tech-gradient.svg"),
+      url("/brand/backgrounds/noise-texture-dark.svg");
+    background-position:
+      center,
+      center top,
+      center,
+      center;
+    background-repeat: no-repeat, repeat, no-repeat, repeat;
+    background-size:
+      cover,
+      min(1180px, 100vw) auto,
+      cover,
+      520px 520px;
+  }
+
+  .scrollbar-dark {
+    scrollbar-color: rgba(0, 212, 255, 0.45) rgba(255, 255, 255, 0.06);
+  }
+
+  .break-anywhere {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}

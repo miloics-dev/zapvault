@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="ZAPVault, cofre digital local-first para conversas exportadas oficialmente do WhatsApp."
+    />
+    <title>ZAPVault | BlackRaptor Studio</title>
+  </head>
+  <body>
+    <div id="root">
+      <div style="min-height:100vh;background:#05070A;color:#F2F7FA;display:grid;place-items:center;font-family:Inter,system-ui,sans-serif;padding:24px;">
+        <div id="zapvault-boot-card" style="max-width:560px;border:1px solid rgba(0,212,255,.28);background:#0B1118;border-radius:8px;padding:24px;box-shadow:0 0 28px rgba(0,212,255,.14);">
+          <p style="margin:0 0 8px;color:#00D4FF;font:600 12px Consolas,monospace;text-transform:uppercase;">ZAPVault</p>
+          <h1 id="zapvault-boot-title" style="margin:0;font-size:28px;line-height:1.1;">Carregando cofre digital</h1>
+          <p id="zapvault-boot-message" style="margin:12px 0 0;color:#C7D0D9;font-size:14px;line-height:1.6;">Inicializando a interface segura do ZAPVault.</p>
+          <pre id="zapvault-boot-error" style="display:none;margin:16px 0 0;max-height:220px;overflow:auto;border:1px solid rgba(255,255,255,.12);background:#05070A;border-radius:6px;padding:12px;color:#FCA5A5;font:12px/1.5 Consolas,monospace;white-space:pre-wrap;"></pre>
+        </div>
+      </div>
+    </div>
+    <script>
+      window.__zapvaultBootFailed = function (reason) {
+        var title = document.getElementById("zapvault-boot-title");
+        var message = document.getElementById("zapvault-boot-message");
+        var error = document.getElementById("zapvault-boot-error");
+
+        if (title) title.textContent = "Falha ao carregar o app";
+        if (message) {
+          message.textContent =
+            "O HTML carregou, mas o modulo JavaScript principal nao montou. Esta mensagem mostra o erro real para correcao.";
+        }
+        if (error) {
+          error.style.display = "block";
+          error.textContent = reason && reason.stack ? reason.stack : String(reason || "Erro desconhecido no bootstrap.");
+        }
+      };
+
+      window.addEventListener("error", function (event) {
+        window.__zapvaultBootFailed(event.error || event.message);
+      });
+
+      window.addEventListener("unhandledrejection", function (event) {
+        window.__zapvaultBootFailed(event.reason);
+      });
+
+      window.setTimeout(function () {
+        if (document.documentElement.dataset.zapvaultReady !== "true") {
+          window.__zapvaultBootFailed("Timeout: main.tsx nao confirmou montagem do React em 6 segundos.");
+        }
+      }, 6000);
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
