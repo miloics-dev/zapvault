@@ -20,7 +20,6 @@ import { Panel } from "../../components/ui/Panel";
 import { TextInput } from "../../components/ui/TextInput";
 import { Button } from "../../components/ui/Button";
 import { TagPill } from "../../components/tags/TagPill";
-import { MediaPreview } from "../../components/conversations/MediaPreview";
 import { EXPORT_ACTION_LABELS, exportComingSoonMessage } from "../export/exportActions";
 import { formatBytes } from "../../lib/utils/file";
 import type { Conversation } from "../../types/domain";
@@ -80,9 +79,6 @@ export const ConversationViewer = ({
   };
 
   const mediaItems = conversation.mediaItems ?? [];
-  const unlinkedMediaIds = new Set(conversation.importReport?.unlinkedMediaIds ?? []);
-  const visibleMediaItems = mediaItems.slice(0, 8);
-  const hiddenMediaCount = Math.max(mediaItems.length - visibleMediaItems.length, 0);
 
   return (
     <div className="space-y-8">
@@ -185,37 +181,6 @@ export const ConversationViewer = ({
                 ))}
               </ul>
             </div>
-          )}
-        </Panel>
-      )}
-
-      {mediaItems.length > 0 && (
-        <Panel className="p-5">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="font-mono text-xs uppercase text-br-green">Midias arquivadas</p>
-              <h2 className="mt-2 font-display text-2xl text-br-white">Previews do backup</h2>
-            </div>
-            <span className="text-sm text-br-silver">{mediaItems.length} item(ns) no cofre</span>
-          </div>
-
-          <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-            {visibleMediaItems.map((mediaItem) => (
-              <div key={mediaItem.id} className="space-y-2">
-                <MediaPreview compact mediaItem={mediaItem} />
-                {unlinkedMediaIds.has(mediaItem.id) && (
-                  <span className="inline-flex rounded border border-yellow-300/20 bg-yellow-300/10 px-2 py-1 font-mono text-[0.68rem] uppercase text-yellow-100">
-                    Sem vinculo direto
-                  </span>
-                )}
-              </div>
-            ))}
-          </div>
-
-          {hiddenMediaCount > 0 && (
-            <p className="mt-4 text-sm text-br-silver">
-              Mais {hiddenMediaCount} midia(s) permanecem indexadas no archive.json deste cofre.
-            </p>
           )}
         </Panel>
       )}
