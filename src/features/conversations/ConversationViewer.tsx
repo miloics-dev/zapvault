@@ -16,19 +16,84 @@ import {
 import { type FormEvent, useEffect, useState } from "react";
 import { SectionHeader } from "../../components/layout/SectionHeader";
 import { ConversationTimeline } from "../../components/conversations/ConversationTimeline";
+import { MediaPreview } from "../../components/conversations/MediaPreview";
 import { Panel } from "../../components/ui/Panel";
 import { TextInput } from "../../components/ui/TextInput";
 import { Button } from "../../components/ui/Button";
 import { TagPill } from "../../components/tags/TagPill";
 import { EXPORT_ACTION_LABELS, exportComingSoonMessage } from "../export/exportActions";
+import { cn } from "../../lib/utils/cn";
 import { formatBytes } from "../../lib/utils/file";
 import type { Conversation } from "../../types/domain";
+import type { MediaItem } from "../../types/archive";
+
+type MediaCategoryId = "image" | "video" | "audio" | "document";
+
+interface MediaCategoryConfig {
+  emptyLabel: string;
+  id: MediaCategoryId;
+  label: string;
+}
+
+const MEDIA_CATEGORIES: MediaCategoryConfig[] = [
+  { emptyLabel: "Nenhuma imagem indexada neste cofre.", id: "image", label: "Imagens" },
+  { emptyLabel: "Nenhum video indexado neste cofre.", id: "video", label: "Videos" },
+  { emptyLabel: "Nenhum audio indexado neste cofre.", id: "audio", label: "Audios" },
+  { emptyLabel: "Nenhum documento ou outro arquivo indexado neste cofre.", id: "document", label: "Docs/outros" },
+];
+
+const getCategoryMediaItems = (mediaItems: MediaItem[], categoryId: MediaCategoryId) =>
+  mediaItems.filter((mediaItem) =>
+    categoryId === "document" ? mediaItem.type === "document" || mediaItem.type === "other" : mediaItem.type === categoryId,
+  );
+
+const getCategorySize = (mediaItems: MediaItem[]) =>
+  mediaItems.reduce((totalSize, mediaItem) => totalSize + mediaItem.size, 0);
 
 interface ConversationViewerProps {
   conversation?: Conversation;
   onOpenLibrary: () => void;
   onRenameConversation: (conversationId: string, title: string) => void;
 }
+
+interface MediaCategoryPageProps {
+  category: MediaCategoryConfig;
+  mediaItems: MediaItem[];
+  onBack: () => void;
+}
+
+const MediaCategoryPage = ({ category, mediaItems, onBack }: MediaCategoryPageProps) => {
+  const totalSize = getCategorySize(mediaItems);
+
+  return (
+    <Panel className="p-5">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="font-mono text-xs uppercase text-br-green">Midias do cofre</p>
+          <h2 className="mt-2 font-display text-3xl font-semibold text-br-white">{category.label}</h2>
+          <p className="mt-2 text-sm text-br-silver">
+            {mediaItems.length} item(ns) - {formatBytes(totalSize)}
+          </p>
+        </div>
+        <Button icon={<Archive size={16} />} onClick={onBack} variant="secondary">
+          Voltar para timeline
+        </Button>
+      </div>
+
+      {mediaItems.length > 0 ? (
+        <div className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
+          {mediaItems.map((mediaItem) => (
+            <MediaPreview key={mediaItem.id} compact mediaItem={mediaItem} />
+          ))}
+        </div>
+      ) : (
+        <div className="mt-5 rounded-lg border border-white/10 bg-br-black/45 p-6 text-sm text-br-silver">
+          {category.emptyLabel}
+        </div>
+      )}
+    </Panel>
+  );
+};
 
 export const ConversationViewer = ({
   conversation,
@@ -38,10 +103,12 @@ export const ConversationViewer = ({
   const [query, setQuery] = useState("");
   const [isEditingTitle, setIsEditingTitle] = useState(false);
   const [draftTitle, setDraftTitle] = useState("");
+  const [activeMediaCategory, setActiveMediaCategory] = useState<MediaCategoryId>();
 
   useEffect(() => {
     setDraftTitle(conversation?.title ?? "");
     setIsEditingTitle(false);
+    setActiveMediaCategory(undefined);
   }, [conversation?.id, conversation?.title]);
 
   if (!conversation) {
@@ -79,6 +146,40 @@ export const ConversationViewer = ({
   };
 
   const mediaItems = conversation.mediaItems ?? [];
+  const activeCategory = MEDIA_CATEGORIES.find((category) => category.id === activeMediaCategory);
+  const activeCategoryMediaItems = activeCategory ? getCategoryMediaItems(mediaItems, activeCategory.id) : [];
+  const mediaSummaryCards = conversation.archive
+    ? [
+        {
+          icon: <Image size={17} />,
+          label: "Imagens",
+          mediaItems: getCategoryMediaItems(mediaItems, "image"),
+          value: conversation.archive.imageCount,
+          categoryId: "image" as const,
+        },
+        {
+          icon: <Video size={17} />,
+          label: "Videos",
+          mediaItems: getCategoryMediaItems(mediaItems, "video"),
+          value: conversation.archive.videoCount,
+          categoryId: "video" as const,
+        },
+        {
+          icon: <Music size={17} />,
+          label: "Audios",
+          mediaItems: getCategoryMediaItems(mediaItems, "audio"),
+          value: conversation.archive.audioCount,
+          categoryId: "audio" as const,
+        },
+        {
+          icon: <Paperclip size={17} />,
+          label: "Docs/outros",
+          mediaItems: getCategoryMediaItems(mediaItems, "document"),
+          value: conversation.archive.documentCount + conversation.archive.otherCount,
+          categoryId: "document" as const,
+        },
+      ]
+    : [];
 
   return (
     <div className="space-y-8">
@@ -137,25 +238,44 @@ export const ConversationViewer = ({
           </div>
 
           <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
-            {[
-              { icon: <Image size={17} />, label: "Imagens", value: conversation.archive.imageCount },
-              { icon: <Video size={17} />, label: "Videos", value: conversation.archive.videoCount },
-              { icon: <Music size={17} />, label: "Audios", value: conversation.archive.audioCount },
-              {
-                icon: <Paperclip size={17} />,
-                label: "Docs/outros",
-                value: conversation.archive.documentCount + conversation.archive.otherCount,
-              },
-              { icon: <FileText size={17} />, label: "Mensagens", value: conversation.archive.messageCount },
-            ].map((item) => (
-              <div key={item.label} className="rounded-md border border-white/10 bg-br-black/45 p-3">
+            {mediaSummaryCards.map((item) => (
+              <button
+                key={item.label}
+                className={cn(
+                  "rounded-md border p-3 text-left transition focus:outline-none focus:ring-2 focus:ring-br-green/70",
+                  activeMediaCategory === item.categoryId
+                    ? "border-br-green/55 bg-br-green/10 shadow-green"
+                    : "border-white/10 bg-br-black/45 hover:border-br-green/45 hover:bg-br-vault/70",
+                )}
+                type="button"
+                onClick={() => setActiveMediaCategory(item.categoryId)}
+              >
                 <p className="inline-flex items-center gap-2 font-mono text-xs uppercase text-br-silver">
                   {item.icon}
                   {item.label}
                 </p>
                 <strong className="mt-2 block font-display text-2xl text-br-white">{item.value}</strong>
-              </div>
+                <span className="mt-1 block text-xs text-br-silver">{formatBytes(getCategorySize(item.mediaItems))}</span>
+              </button>
             ))}
+            <button
+              className={cn(
+                "rounded-md border p-3 text-left transition focus:outline-none focus:ring-2 focus:ring-br-green/70",
+                activeMediaCategory
+                  ? "border-white/10 bg-br-black/45 hover:border-br-green/45 hover:bg-br-vault/70"
+                  : "border-br-green/55 bg-br-green/10 shadow-green",
+              )}
+              type="button"
+              onClick={() => setActiveMediaCategory(undefined)}
+            >
+              <p className="inline-flex items-center gap-2 font-mono text-xs uppercase text-br-silver">
+                <FileText size={17} />
+                Mensagens
+              </p>
+              <strong className="mt-2 block font-display text-2xl text-br-white">
+                {conversation.archive.messageCount}
+              </strong>
+            </button>
           </div>
 
           {conversation.importReport && conversation.importReport.warnings.length > 0 && (
@@ -185,48 +305,58 @@ export const ConversationViewer = ({
         </Panel>
       )}
 
-      <Panel className="p-5">
-        <div className="grid gap-5 xl:grid-cols-[1.2fr_0.8fr]">
-          <div>
-            <label className="space-y-2">
-              <span className="inline-flex items-center gap-2 font-mono text-xs uppercase text-br-silver">
-                <Search size={14} />
-                Buscar nesta conversa
-              </span>
-              <TextInput
-                placeholder="Digite palavra, nome, valor ou data"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-              />
-            </label>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {conversation.tags.map((tagId) => (
-                <TagPill key={tagId} tagId={tagId} />
-              ))}
-            </div>
-          </div>
+      {activeCategory ? (
+        <MediaCategoryPage
+          category={activeCategory}
+          mediaItems={activeCategoryMediaItems}
+          onBack={() => setActiveMediaCategory(undefined)}
+        />
+      ) : (
+        <>
+          <Panel className="p-5">
+            <div className="grid gap-5 xl:grid-cols-[1.2fr_0.8fr]">
+              <div>
+                <label className="space-y-2">
+                  <span className="inline-flex items-center gap-2 font-mono text-xs uppercase text-br-silver">
+                    <Search size={14} />
+                    Buscar nesta conversa
+                  </span>
+                  <TextInput
+                    placeholder="Digite palavra, nome, valor ou data"
+                    value={query}
+                    onChange={(event) => setQuery(event.target.value)}
+                  />
+                </label>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {conversation.tags.map((tagId) => (
+                    <TagPill key={tagId} tagId={tagId} />
+                  ))}
+                </div>
+              </div>
 
-          <div className="rounded-lg border border-white/10 bg-br-black/45 p-4">
-            <p className="font-mono text-xs uppercase text-br-green">Exportacao futura</p>
-            <div className="mt-3 grid gap-2 sm:grid-cols-2">
-              {Object.entries(EXPORT_ACTION_LABELS).map(([format, label]) => (
-                <Button
-                  key={format}
-                  disabled
-                  icon={format === "summary" ? <FileText size={15} /> : <Download size={15} />}
-                  size="sm"
-                  variant="disabled"
-                >
-                  {label}
-                </Button>
-              ))}
+              <div className="rounded-lg border border-white/10 bg-br-black/45 p-4">
+                <p className="font-mono text-xs uppercase text-br-green">Exportacao futura</p>
+                <div className="mt-3 grid gap-2 sm:grid-cols-2">
+                  {Object.entries(EXPORT_ACTION_LABELS).map(([format, label]) => (
+                    <Button
+                      key={format}
+                      disabled
+                      icon={format === "summary" ? <FileText size={15} /> : <Download size={15} />}
+                      size="sm"
+                      variant="disabled"
+                    >
+                      {label}
+                    </Button>
+                  ))}
+                </div>
+                <p className="mt-3 text-xs leading-5 text-br-silver">{exportComingSoonMessage}</p>
+              </div>
             </div>
-            <p className="mt-3 text-xs leading-5 text-br-silver">{exportComingSoonMessage}</p>
-          </div>
-        </div>
-      </Panel>
+          </Panel>
 
-      <ConversationTimeline conversation={conversation} query={query} />
+          <ConversationTimeline conversation={conversation} query={query} />
+        </>
+      )}
     </div>
   );
 };
