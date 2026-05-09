@@ -34,7 +34,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
             <span className="grid h-12 w-12 place-items-center rounded-md border border-red-400/40 bg-red-400/10 text-red-200">
               <AlertTriangle size={24} />
             </span>
-            <p className="mt-5 font-mono text-xs uppercase text-br-cyan">ZAPVault</p>
+            <p className="mt-5 font-mono text-xs uppercase text-br-green">ZAPVault</p>
             <h1 className="mt-2 font-display text-3xl font-semibold text-br-white">
               O app encontrou um erro ao abrir
             </h1>

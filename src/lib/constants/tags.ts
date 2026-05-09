@@ -5,13 +5,13 @@ export const TAGS: Tag[] = [
     id: "contrato",
     label: "Contrato",
     description: "Conversas com termos, aceite, assinatura ou entregaveis formais.",
-    accent: "#00D4FF",
+    accent: "#62EC4D",
   },
   {
     id: "cliente",
     label: "Cliente",
     description: "Historico ligado a atendimento, briefing ou relacionamento comercial.",
-    accent: "#008CFF",
+    accent: "#1B5E20",
   },
   {
     id: "financeiro",
@@ -41,7 +41,7 @@ export const TAGS: Tag[] = [
     id: "trabalho",
     label: "Trabalho",
     description: "Rotina profissional, alinhamentos e acompanhamento de tarefas.",
-    accent: "#8FE1FF",
+    accent: "#9AF18A",
   },
 ];
 

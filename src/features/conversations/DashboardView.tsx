@@ -60,7 +60,7 @@ export const DashboardView = ({
           value={stats.totalParticipants}
         />
         <MetricCard
-          detail="Midias e documentos catalogados ou planejados."
+          detail="Midias e documentos extraidos dos ZIPs importados."
           icon={<Paperclip size={22} />}
           label="Anexos"
           value={stats.totalAttachments}
@@ -71,7 +71,7 @@ export const DashboardView = ({
         <Panel className="p-5">
           <div className="flex items-center justify-between gap-4">
             <div>
-              <p className="font-mono text-xs uppercase text-br-cyan">Ultimas importacoes</p>
+              <p className="font-mono text-xs uppercase text-br-green">Ultimas importacoes</p>
               <h2 className="mt-2 font-display text-2xl text-br-white">Conversas recentes</h2>
             </div>
             <Button size="sm" variant="ghost" onClick={() => onNavigate("library")}>
@@ -84,7 +84,7 @@ export const DashboardView = ({
               latestConversations.map((conversation) => (
                 <button
                   key={conversation.id}
-                  className="flex w-full flex-col gap-3 py-4 text-left transition hover:bg-white/[0.02] focus:outline-none focus:ring-2 focus:ring-br-cyan/70 sm:flex-row sm:items-center sm:justify-between"
+                  className="flex w-full flex-col gap-3 py-4 text-left transition hover:bg-white/[0.02] focus:outline-none focus:ring-2 focus:ring-br-green/70 sm:flex-row sm:items-center sm:justify-between"
                   type="button"
                   onClick={() => onSelectConversation(conversation.id)}
                 >
@@ -103,19 +103,19 @@ export const DashboardView = ({
               ))
             ) : (
               <div className="rounded-lg border border-white/10 bg-br-black/45 p-6 text-sm leading-6 text-br-silver">
-                Nenhuma conversa importada ainda. Use o fluxo de importacao para carregar um arquivo .txt exportado
-                oficialmente pelo WhatsApp.
+                Nenhuma conversa importada ainda. Use o fluxo de importacao para carregar um arquivo .zip exportado
+                oficialmente pelo WhatsApp com midia incluida.
               </div>
             )}
           </div>
         </Panel>
 
         <Panel className="p-5">
-          <p className="font-mono text-xs uppercase text-br-cyan">Atalhos</p>
+          <p className="font-mono text-xs uppercase text-br-green">Atalhos</p>
           <h2 className="mt-2 font-display text-2xl text-br-white">Operacoes rapidas</h2>
           <div className="mt-5 grid gap-3">
             <Button icon={<FileUp size={16} />} onClick={() => onNavigate("import")} variant="primary">
-              Importar .txt
+              Importar .zip
             </Button>
             <Button icon={<Archive size={16} />} onClick={() => onNavigate("library")}>
               Organizar biblioteca
@@ -125,7 +125,7 @@ export const DashboardView = ({
             </Button>
           </div>
           <p className="mt-5 text-sm leading-6 text-br-silver">
-            O MVP roda no navegador e usa dados em memoria. A arquitetura ja separa importacao, parser, busca, tags,
+            O MVP roda no navegador, extrai ZIPs oficiais do WhatsApp localmente e prepara o cofre para IndexedDB,
             exportacao futura e analise inteligente.
           </p>
         </Panel>

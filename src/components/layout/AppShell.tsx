@@ -32,16 +32,16 @@ const icons: Record<ViewId, ReactNode> = {
 export const AppShell = ({ activeView, onNavigate, children }: AppShellProps) => (
   <div className="min-h-screen text-br-white">
     <div className="fixed inset-0 -z-10 bg-br-black" />
-    <div className="fixed inset-0 -z-10 bg-app-surface opacity-95" />
+    <div className="fixed inset-0 -z-10 bg-app-surface opacity-95 lg:left-[292px]" />
     <div className="mx-auto flex min-h-screen w-full max-w-[1680px] flex-col lg:flex-row">
       <aside className="border-b border-white/10 bg-br-black/78 px-4 py-4 backdrop-blur-xl lg:sticky lg:top-0 lg:h-screen lg:w-[292px] lg:border-b-0 lg:border-r lg:px-5 lg:py-6">
         <div className="flex items-center justify-between gap-4 lg:block">
           <button
-            className="group flex items-center gap-3 rounded-md text-left outline-none focus:ring-2 focus:ring-br-cyan/70"
+            className="group flex items-center gap-3 rounded-md text-left outline-none focus:ring-2 focus:ring-br-green/70"
             type="button"
             onClick={() => onNavigate("dashboard")}
           >
-            <span className="grid h-12 w-12 place-items-center rounded-md border border-br-cyan/35 bg-br-cyan/10 text-br-cyan shadow-cyan">
+            <span className="grid h-12 w-12 place-items-center rounded-md border border-br-green/35 bg-br-green/10 text-br-green shadow-green">
               <FolderLock size={23} />
             </span>
             <span>
@@ -64,16 +64,16 @@ export const AppShell = ({ activeView, onNavigate, children }: AppShellProps) =>
               <button
                 key={item.id}
                 className={cn(
-                  "flex min-w-[190px] items-center gap-3 rounded-md border px-3 py-3 text-left transition focus:outline-none focus:ring-2 focus:ring-br-cyan/70 lg:w-full lg:min-w-0",
+                  "flex min-w-[190px] items-center gap-3 rounded-md border px-3 py-3 text-left transition focus:outline-none focus:ring-2 focus:ring-br-green/70 lg:w-full lg:min-w-0",
                   isActive
-                    ? "border-br-cyan/55 bg-br-cyan/10 text-br-white shadow-cyan"
-                    : "border-white/8 bg-white/[0.025] text-br-silver hover:border-br-cyan/35 hover:bg-br-navy/80 hover:text-br-white",
+                    ? "border-br-green/55 bg-br-green/10 text-br-white shadow-green"
+                    : "border-white/8 bg-white/[0.025] text-br-silver hover:border-br-green/35 hover:bg-br-vault/80 hover:text-br-white",
                 )}
                 type="button"
                 aria-current={isActive ? "page" : undefined}
                 onClick={() => onNavigate(item.id)}
               >
-                <span className={cn("text-br-silver", isActive && "text-br-cyan")}>{icons[item.id]}</span>
+                <span className={cn("text-br-silver", isActive && "text-br-green")}>{icons[item.id]}</span>
                 <span>
                   <span className="block text-sm font-semibold">{item.label}</span>
                   <span className="mt-0.5 block text-xs text-br-silver/70">{item.description}</span>
@@ -83,8 +83,8 @@ export const AppShell = ({ activeView, onNavigate, children }: AppShellProps) =>
           })}
         </nav>
 
-        <div className="mt-8 hidden rounded-lg border border-white/10 bg-br-navy/60 p-4 lg:block">
-          <p className="font-mono text-xs uppercase text-br-cyan">Local-first</p>
+        <div className="mt-8 hidden rounded-lg border border-white/10 bg-br-vault/60 p-4 lg:block">
+          <p className="font-mono text-xs uppercase text-br-green">Local-first</p>
           <p className="mt-2 text-sm leading-6 text-br-silver">
             Importacao manual de arquivos exportados oficialmente pelo WhatsApp, com privacidade no centro do produto.
           </p>

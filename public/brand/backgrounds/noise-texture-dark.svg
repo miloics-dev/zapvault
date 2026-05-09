@@ -3,12 +3,12 @@
     <linearGradient id="darkBase" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#05070A"/>
       <stop offset="48%" stop-color="#0B1118"/>
-      <stop offset="100%" stop-color="#07111F"/>
+      <stop offset="100%" stop-color="#07110C"/>
     </linearGradient>
 
     <radialGradient id="subtleNavyDepth" cx="50%" cy="55%" r="70%">
-      <stop offset="0%" stop-color="#07111F" stop-opacity="0.34"/>
-      <stop offset="58%" stop-color="#07111F" stop-opacity="0.12"/>
+      <stop offset="0%" stop-color="#07110C" stop-opacity="0.34"/>
+      <stop offset="58%" stop-color="#07110C" stop-opacity="0.12"/>
       <stop offset="100%" stop-color="#05070A" stop-opacity="0"/>
     </radialGradient>
 

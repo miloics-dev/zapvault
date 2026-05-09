@@ -1,3 +1,5 @@
+import type { ArchiveMessageType, ConversationArchive, ImportReport, MediaItem } from "./archive";
+
 export type AttachmentType = "image" | "video" | "audio" | "document" | "link" | "unknown";
 
 export type ExportFormat = "pdf" | "csv" | "html" | "summary";
@@ -39,6 +41,9 @@ export interface Message {
   sender: string;
   content: string;
   raw: string;
+  datetime?: string;
+  mediaIds?: string[];
+  type?: ArchiveMessageType;
   tags?: TagId[];
   attachments?: Attachment[];
 }
@@ -54,6 +59,10 @@ export interface Conversation {
   messages: Message[];
   tags: TagId[];
   attachments: Attachment[];
+  archive?: ConversationArchive;
+  mediaItems?: MediaItem[];
+  importReport?: ImportReport;
+  vaultPath?: string;
   notes?: string;
 }
 

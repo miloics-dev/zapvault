@@ -21,7 +21,7 @@
   }
 
   ::selection {
-    background: rgba(0, 212, 255, 0.28);
+    background: rgba(98, 236, 77, 0.28);
     color: #f2f7fa;
   }
 }
@@ -30,7 +30,7 @@
   .bg-app-surface {
     background-image:
       linear-gradient(180deg, rgba(5, 7, 10, 0.32), rgba(5, 7, 10, 0.96)),
-      url("/brand/backgrounds/cyan-grid-background.svg"),
+      url("/brand/backgrounds/green-grid-background.svg"),
       url("/brand/backgrounds/dark-tech-gradient.svg"),
       url("/brand/backgrounds/noise-texture-dark.svg");
     background-position:
@@ -47,7 +47,7 @@
   }
 
   .scrollbar-dark {
-    scrollbar-color: rgba(0, 212, 255, 0.45) rgba(255, 255, 255, 0.06);
+    scrollbar-color: rgba(98, 236, 77, 0.45) rgba(255, 255, 255, 0.06);
   }
 
   .break-anywhere {

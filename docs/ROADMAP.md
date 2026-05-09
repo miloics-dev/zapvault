@@ -1,52 +1,50 @@
 # Roadmap ZAPVault
 
-## Fase 1: MVP visual + parser básico
+## Fase 1: MVP visual + importador de ZIP
 
 - Estrutura React, TypeScript, Vite e Tailwind CSS.
-- Identidade visual BlackRaptor Studio.
-- Dashboard, importação, biblioteca, visualizador, tags, IA futura e privacidade.
-- Parser inicial para `.txt` exportado pelo WhatsApp.
+- Identidade visual propria do ZAPVault: dark vault com Green Glow `#62EC4D`, dentro do ecossistema BlackRaptor Studio.
+- Dashboard, importacao, biblioteca, visualizador, tags, IA futura e privacidade.
+- Parser robusto para `.txt` exportado pelo WhatsApp.
+- Importacao de `.zip` com midia incluida usando JSZip.
+- Classificacao de imagens, videos, audios, documentos e outros arquivos.
+- Indice local com `archive.json`, mensagens, midias e relatorio.
 
-## Fase 2: SQLite/local database
+## Fase 2: persistencia local duravel
 
-- Persistência local de conversas, mensagens, participantes, tags e anexos.
-- Camada de repositório preparada para desktop.
-- Migrações versionadas.
+- Carregar conversas e midias ja importadas apos reiniciar a aplicacao.
+- Evoluir `StorageService` para IndexedDB completo ou SQLite em desktop.
+- Camada de repositorio preparada para Electron/Tauri.
+- Migracoes versionadas.
 
-## Fase 3: busca avançada e tags
+## Fase 3: busca avancada e tags
 
-- Índice local de busca.
-- Filtros combinados por participante, data, tag e conteúdo.
+- Indice local de busca.
+- Filtros combinados por participante, data, tag, conteudo e nome de midia.
 - Tags por conversa e por mensagem.
 
-## Fase 4: importação de mídia/anexos
+## Fase 4: exportacao PDF/CSV/HTML
 
-- Catálogo manual de mídias exportadas junto à conversa.
-- Associação entre mensagem e arquivo.
-- Validação de extensão, tamanho e integridade.
+- Exportacao de conversa completa.
+- Exportacao filtrada por busca ou tags.
+- Relatorio resumido com metadados e midias.
 
-## Fase 5: exportação PDF/CSV/HTML
-
-- Exportação de conversa completa.
-- Exportação filtrada por busca ou tags.
-- Relatório resumido com metadados.
-
-## Fase 6: IA para resumos e análise
+## Fase 5: IA para resumos e analise
 
 - Resumo de conversa.
-- Pendências e compromissos.
-- Cobranças, valores e acordos.
+- Pendencias e compromissos.
+- Cobrancas, valores e acordos.
 - Resumo executivo.
-- Extração de nomes, empresas, fornecedores e datas.
+- Extracao de nomes, empresas, fornecedores e datas.
 
-## Fase 7: versão desktop local-first
+## Fase 6: versao desktop local-first
 
 - Empacotamento com Electron ou Tauri.
 - Banco local.
-- Backup local controlado pelo usuário.
+- Backup local controlado pelo usuario.
 
-## Fase 8: backup criptografado
+## Fase 7: backup criptografado
 
 - Cofre criptografado.
-- Rotina de backup e restauração.
-- Política clara de chave, recuperação e responsabilidade do usuário.
+- Rotina de backup e restauracao.
+- Politica clara de chave, recuperacao e responsabilidade do usuario.

@@ -12,7 +12,7 @@ export const SectionHeader = ({ eyebrow, title, titleContent, description, actio
   <header className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
     <div className="max-w-3xl">
       {eyebrow && (
-        <p className="font-mono text-xs uppercase text-br-cyan">{eyebrow}</p>
+        <p className="font-mono text-xs uppercase text-br-green">{eyebrow}</p>
       )}
       {titleContent ?? (
         <h1 className="mt-2 font-display text-3xl font-semibold text-br-white md:text-4xl">{title}</h1>

@@ -7,9 +7,10 @@ import { ConversationViewer } from "../features/conversations/ConversationViewer
 import { TagsView } from "../features/tags/TagsView";
 import { AiAnalysisView } from "../features/ai-analysis/AiAnalysisView";
 import { PrivacySettingsView } from "../features/privacy/PrivacySettingsView";
-import { buildDashboardStats, createConversationFromMessages, mockConversations } from "../lib/mock-data/conversations";
+import { buildDashboardStats, createConversationFromArchive, mockConversations } from "../lib/mock-data/conversations";
 import type { ViewId } from "./navigation";
-import type { Conversation, Message } from "../types/domain";
+import type { Conversation } from "../types/domain";
+import type { WhatsAppArchiveImportResult } from "../types/archive";
 
 export const App = () => {
   const [activeView, setActiveView] = useState<ViewId>("dashboard");
@@ -28,8 +29,8 @@ export const App = () => {
     setActiveView("viewer");
   };
 
-  const handleImportComplete = (title: string, sourceFile: string, messages: Message[]) => {
-    const importedConversation = createConversationFromMessages(title, sourceFile, messages);
+  const handleImportComplete = (result: WhatsAppArchiveImportResult) => {
+    const importedConversation = createConversationFromArchive(result);
     setConversations((currentConversations) => [importedConversation, ...currentConversations]);
     setSelectedConversationId(importedConversation.id);
     setActiveView("viewer");

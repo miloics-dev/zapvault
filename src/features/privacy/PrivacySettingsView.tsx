@@ -5,7 +5,7 @@ import { Panel } from "../../components/ui/Panel";
 const principles = [
   {
     title: "Importacao manual",
-    text: "O usuario escolhe um arquivo .txt exportado oficialmente pelo WhatsApp.",
+    text: "O usuario escolhe um arquivo .zip exportado oficialmente pelo WhatsApp com midia incluida.",
     icon: <UploadCloud size={22} />,
   },
   {
@@ -36,7 +36,7 @@ export const PrivacySettingsView = () => (
     <div className="grid gap-4 md:grid-cols-2">
       {principles.map((principle) => (
         <Panel key={principle.title} className="p-5">
-          <span className="grid h-11 w-11 place-items-center rounded-md border border-br-cyan/30 bg-br-cyan/10 text-br-cyan">
+          <span className="grid h-11 w-11 place-items-center rounded-md border border-br-green/30 bg-br-green/10 text-br-green">
             {principle.icon}
           </span>
           <h2 className="mt-5 font-display text-xl text-br-white">{principle.title}</h2>
@@ -47,7 +47,7 @@ export const PrivacySettingsView = () => (
 
     <Panel className="p-6">
       <div className="flex flex-col gap-4 md:flex-row md:items-start">
-        <span className="grid h-12 w-12 place-items-center rounded-md border border-white/10 bg-white/[0.04] text-br-cyan">
+        <span className="grid h-12 w-12 place-items-center rounded-md border border-white/10 bg-white/[0.04] text-br-green">
           <Lock size={24} />
         </span>
         <div>

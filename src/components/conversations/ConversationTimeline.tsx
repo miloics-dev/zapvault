@@ -5,6 +5,7 @@ import { searchMessages } from "../../features/search/searchMessages";
 import { getSenderNameColor } from "../../features/conversations/senderColors";
 import { TagPill } from "../tags/TagPill";
 import { Button } from "../ui/Button";
+import { MediaPreview } from "./MediaPreview";
 import { cn } from "../../lib/utils/cn";
 
 interface ConversationTimelineProps {
@@ -83,7 +84,7 @@ const HighlightedText = ({ text, query }: { text: string; query: string }) => {
     <>
       {parts.map((part, index) =>
         part.toLowerCase() === query.toLowerCase() ? (
-          <mark key={`${part}-${index}`} className="rounded bg-br-cyan px-1 text-br-black">
+          <mark key={`${part}-${index}`} className="rounded bg-br-green px-1 text-br-black">
             {part}
           </mark>
         ) : (
@@ -140,6 +141,10 @@ const buildMonthGroups = (groupedMessages: Record<string, Message[]>): MonthGrou
 };
 
 export const ConversationTimeline = ({ conversation, query }: ConversationTimelineProps) => {
+  const mediaById = useMemo(
+    () => new Map((conversation.mediaItems ?? []).map((mediaItem) => [mediaItem.id, mediaItem])),
+    [conversation.mediaItems],
+  );
   const filteredMessages = useMemo(
     () => searchMessages(conversation.messages, query),
     [conversation.messages, query],
@@ -235,18 +240,18 @@ export const ConversationTimeline = ({ conversation, query }: ConversationTimeli
               className="min-w-0 rounded-lg border border-white/10 bg-br-graphite/82 shadow-panel"
             >
               <button
-                className="relative flex w-full flex-col gap-4 overflow-hidden border-b border-white/10 bg-br-black/40 p-5 text-left transition hover:bg-br-cyan/5 focus:outline-none focus:ring-2 focus:ring-br-cyan/70 lg:flex-row lg:items-center lg:justify-between"
+                className="relative flex w-full flex-col gap-4 overflow-hidden border-b border-white/10 bg-br-black/40 p-5 text-left transition hover:bg-br-green/5 focus:outline-none focus:ring-2 focus:ring-br-green/70 lg:flex-row lg:items-center lg:justify-between"
                 type="button"
                 aria-expanded={isMonthOpen}
                 onClick={() => toggleMonth(monthGroup)}
               >
-                <span className="absolute inset-x-0 top-0 h-px bg-cyan-line opacity-80" />
+                <span className="absolute inset-x-0 top-0 h-px bg-green-line opacity-80" />
                 <span className="flex items-start gap-4">
-                  <span className="grid h-14 w-14 place-items-center rounded-md border border-br-cyan/30 bg-br-cyan/10 text-br-cyan shadow-cyan">
+                  <span className="grid h-14 w-14 place-items-center rounded-md border border-br-green/30 bg-br-green/10 text-br-green shadow-green">
                     <CalendarDays size={28} />
                   </span>
                   <span>
-                    <span className="font-mono text-xs uppercase text-br-cyan">Calendario mensal</span>
+                    <span className="font-mono text-xs uppercase text-br-green">Calendario mensal</span>
                     <span className="mt-1 block font-display text-3xl font-semibold text-br-white">
                       {monthGroup.label}
                     </span>
@@ -262,7 +267,7 @@ export const ConversationTimeline = ({ conversation, query }: ConversationTimeli
                   <span className="rounded-md border border-white/10 bg-br-black/55 px-3 py-2">
                     {monthGroup.participantCount} participante(s)
                   </span>
-                  <ChevronDown className={cn("text-br-cyan transition", isMonthOpen && "rotate-180")} size={22} />
+                  <ChevronDown className={cn("text-br-green transition", isMonthOpen && "rotate-180")} size={22} />
                 </span>
               </button>
 
@@ -278,10 +283,10 @@ export const ConversationTimeline = ({ conversation, query }: ConversationTimeli
                         <button
                           key={date}
                           className={cn(
-                            "rounded-md border p-3 text-left transition focus:outline-none focus:ring-2 focus:ring-br-cyan/70",
+                            "rounded-md border p-3 text-left transition focus:outline-none focus:ring-2 focus:ring-br-green/70",
                             isDayOpen
-                              ? "border-br-cyan/50 bg-br-cyan/10 shadow-cyan"
-                              : "border-white/10 bg-br-black/45 hover:border-br-cyan/35 hover:bg-br-navy/70",
+                              ? "border-br-green/50 bg-br-green/10 shadow-green"
+                              : "border-white/10 bg-br-black/45 hover:border-br-green/35 hover:bg-br-vault/70",
                           )}
                           type="button"
                           aria-expanded={isDayOpen}
@@ -295,7 +300,7 @@ export const ConversationTimeline = ({ conversation, query }: ConversationTimeli
                               </span>
                             </span>
                             <ChevronDown
-                              className={cn("mt-1 text-br-cyan transition", isDayOpen && "rotate-180")}
+                              className={cn("mt-1 text-br-green transition", isDayOpen && "rotate-180")}
                               size={19}
                             />
                           </span>
@@ -336,7 +341,7 @@ export const ConversationTimeline = ({ conversation, query }: ConversationTimeli
                           <section key={date} className="min-w-0 rounded-lg border border-white/10 bg-br-black/40">
                             <div className="flex flex-col gap-4 border-b border-white/10 p-4 lg:flex-row lg:items-center lg:justify-between">
                               <div>
-                                <p className="font-mono text-xs uppercase text-br-cyan">
+                                <p className="font-mono text-xs uppercase text-br-green">
                                   {dayLabel.weekday} · {date}
                                 </p>
                                 <h3 className="mt-1 font-display text-xl font-semibold text-br-white">
@@ -345,9 +350,9 @@ export const ConversationTimeline = ({ conversation, query }: ConversationTimeli
                               </div>
                               <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between lg:justify-end">
                                 <div className="relative flex min-w-64 flex-col gap-1">
-                                  <span className="font-mono text-[0.68rem] uppercase text-br-cyan">Participante</span>
+                                  <span className="font-mono text-[0.68rem] uppercase text-br-green">Participante</span>
                                   <button
-                                    className="flex h-10 min-w-64 items-center justify-between gap-3 rounded-md border border-white/10 bg-br-black/35 px-3 text-left text-sm text-br-white outline-none backdrop-blur transition hover:border-br-cyan/35 hover:bg-br-cyan/10 focus:border-br-cyan/70 focus:ring-2 focus:ring-br-cyan/20"
+                                    className="flex h-10 min-w-64 items-center justify-between gap-3 rounded-md border border-white/10 bg-br-black/35 px-3 text-left text-sm text-br-white outline-none backdrop-blur transition hover:border-br-green/35 hover:bg-br-green/10 focus:border-br-green/70 focus:ring-2 focus:ring-br-green/20"
                                     type="button"
                                     aria-expanded={isSenderMenuOpen}
                                     aria-haspopup="listbox"
@@ -363,7 +368,7 @@ export const ConversationTimeline = ({ conversation, query }: ConversationTimeli
                                       {selectedSenderLabel}
                                     </span>
                                     <ChevronDown
-                                      className={cn("shrink-0 text-br-cyan transition", isSenderMenuOpen && "rotate-180")}
+                                      className={cn("shrink-0 text-br-green transition", isSenderMenuOpen && "rotate-180")}
                                       size={17}
                                     />
                                   </button>
@@ -371,15 +376,15 @@ export const ConversationTimeline = ({ conversation, query }: ConversationTimeli
                                   {isSenderMenuOpen && (
                                     <div
                                       id={`sender-menu-${date}`}
-                                      className="absolute right-0 top-full z-40 mt-2 max-h-72 w-full min-w-72 overflow-y-auto rounded-md border border-br-cyan/25 bg-br-black/80 p-1 shadow-cyan backdrop-blur-xl"
+                                      className="absolute right-0 top-full z-40 mt-2 max-h-72 w-full min-w-72 overflow-y-auto rounded-md border border-br-green/25 bg-br-black/80 p-1 shadow-green backdrop-blur-xl"
                                       role="listbox"
                                     >
                                       <button
                                         className={cn(
                                           "flex w-full items-center justify-between gap-3 rounded px-3 py-2 text-left text-sm transition",
                                           selectedSender === ALL_SENDERS
-                                            ? "bg-br-cyan/15 text-br-white"
-                                            : "text-br-silver hover:bg-br-cyan/10 hover:text-br-white",
+                                            ? "bg-br-green/15 text-br-white"
+                                            : "text-br-silver hover:bg-br-green/10 hover:text-br-white",
                                         )}
                                         type="button"
                                         role="option"
@@ -399,8 +404,8 @@ export const ConversationTimeline = ({ conversation, query }: ConversationTimeli
                                           className={cn(
                                             "flex w-full items-center justify-between gap-3 rounded px-3 py-2 text-left text-sm transition",
                                             selectedSender === sender
-                                              ? "bg-br-cyan/15"
-                                              : "hover:bg-br-cyan/10",
+                                              ? "bg-br-green/15"
+                                              : "hover:bg-br-green/10",
                                           )}
                                           type="button"
                                           role="option"
@@ -458,6 +463,15 @@ export const ConversationTimeline = ({ conversation, query }: ConversationTimeli
                                   <p className="break-anywhere mt-4 max-w-full whitespace-pre-wrap text-sm leading-7 text-br-white/88">
                                     <HighlightedText text={message.content} query={query} />
                                   </p>
+                                  {message.mediaIds && message.mediaIds.length > 0 && (
+                                    <div className="mt-4 grid gap-3 lg:grid-cols-2">
+                                      {message.mediaIds.map((mediaId) => {
+                                        const mediaItem = mediaById.get(mediaId);
+
+                                        return mediaItem ? <MediaPreview key={mediaId} mediaItem={mediaItem} /> : null;
+                                      })}
+                                    </div>
+                                  )}
                                 </article>
                               ))}
                             </div>
@@ -474,7 +488,7 @@ export const ConversationTimeline = ({ conversation, query }: ConversationTimeli
       </div>
 
       {query && (
-        <p className="inline-flex items-center gap-2 rounded-md border border-br-cyan/20 bg-br-cyan/10 px-3 py-2 text-sm text-br-silver">
+        <p className="inline-flex items-center gap-2 rounded-md border border-br-green/20 bg-br-green/10 px-3 py-2 text-sm text-br-silver">
           <Search size={15} />
           {filteredMessages.length} resultado(s) dentro de {conversation.title}.
         </p>

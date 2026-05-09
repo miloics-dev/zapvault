@@ -8,11 +8,12 @@ export default {
         br: {
           black: "#05070A",
           graphite: "#0B1118",
-          navy: "#07111F",
-          cyan: "#00D4FF",
-          blue: "#008CFF",
-          silver: "#C7D0D9",
-          white: "#F2F7FA",
+          vault: "#07110C",
+          green: "#62EC4D",
+          supportGreen: "#1B5E20",
+          deepGreen: "#123D18",
+          silver: "#AAB7AA",
+          white: "#EAF7EA",
         },
       },
       fontFamily: {
@@ -21,11 +22,11 @@ export default {
         mono: ["JetBrains Mono", "Consolas", "monospace"],
       },
       boxShadow: {
-        cyan: "0 0 28px rgba(0, 212, 255, 0.18)",
+        green: "0 0 28px rgba(98, 236, 77, 0.18)",
         panel: "0 18px 60px rgba(0, 0, 0, 0.36)",
       },
       backgroundImage: {
-        "cyan-line": "linear-gradient(90deg, rgba(0, 212, 255, 0), rgba(0, 212, 255, 0.72), rgba(0, 212, 255, 0))",
+        "green-line": "linear-gradient(90deg, rgba(98, 236, 77, 0), rgba(98, 236, 77, 0.72), rgba(98, 236, 77, 0))",
       },
     },
   },

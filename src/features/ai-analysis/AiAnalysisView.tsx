@@ -23,7 +23,7 @@ export const AiAnalysisView = () => (
     <Panel className="overflow-hidden p-6">
       <div className="grid gap-8 xl:grid-cols-[0.9fr_1.1fr]">
         <div>
-          <span className="grid h-14 w-14 place-items-center rounded-md border border-br-cyan/35 bg-br-cyan/10 text-br-cyan shadow-cyan">
+          <span className="grid h-14 w-14 place-items-center rounded-md border border-br-green/35 bg-br-green/10 text-br-green shadow-green">
             <BrainCircuit size={28} />
           </span>
           <h2 className="mt-5 font-display text-2xl text-br-white">Preparado, mas desligado por design</h2>
@@ -41,8 +41,8 @@ export const AiAnalysisView = () => (
           ))}
         </div>
       </div>
-      <div className="mt-6 rounded-lg border border-br-cyan/20 bg-br-cyan/8 p-4">
-        <p className="inline-flex items-center gap-2 font-mono text-xs uppercase text-br-cyan">
+      <div className="mt-6 rounded-lg border border-br-green/20 bg-br-green/8 p-4">
+        <p className="inline-flex items-center gap-2 font-mono text-xs uppercase text-br-green">
           <Sparkles size={14} />
           Coming soon
         </p>

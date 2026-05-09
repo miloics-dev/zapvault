@@ -13,7 +13,7 @@ export const NAV_ITEMS: Array<{
   {
     id: "import",
     label: "Importar",
-    description: "Entrada manual de .txt",
+    description: "ZIP com midia",
   },
   {
     id: "library",

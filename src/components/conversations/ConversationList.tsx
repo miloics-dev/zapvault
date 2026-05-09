@@ -25,10 +25,10 @@ export const ConversationList = ({ conversations, selectedId, onSelect }: Conver
         <button
           key={conversation.id}
           className={cn(
-            "w-full rounded-lg border bg-br-black/42 p-4 text-left transition focus:outline-none focus:ring-2 focus:ring-br-cyan/70",
+            "w-full rounded-lg border bg-br-black/42 p-4 text-left transition focus:outline-none focus:ring-2 focus:ring-br-green/70",
             selectedId === conversation.id
-              ? "border-br-cyan/55 shadow-cyan"
-              : "border-white/10 hover:border-br-cyan/35 hover:bg-br-navy/70",
+              ? "border-br-green/55 shadow-green"
+              : "border-white/10 hover:border-br-green/35 hover:bg-br-vault/70",
           )}
           type="button"
           onClick={() => onSelect(conversation.id)}
@@ -43,7 +43,7 @@ export const ConversationList = ({ conversations, selectedId, onSelect }: Conver
                 ))}
               </div>
             </div>
-            <ChevronRight className="hidden text-br-cyan md:block" size={20} />
+            <ChevronRight className="hidden text-br-green md:block" size={20} />
           </div>
 
           <div className="mt-5 grid gap-3 text-xs text-br-silver sm:grid-cols-2 xl:grid-cols-4">
