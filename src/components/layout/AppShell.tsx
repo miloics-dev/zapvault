@@ -51,9 +51,9 @@ export const AppShell = ({ activeView, onNavigate, children }: AppShellProps) =>
             </span>
           </button>
           <img
-            src="/brand/logos/BlackRaptorStudio_Wordmark_BlackRaptor_Vector_FundoTransparente_8000px_v01.svg"
-            alt="BlackRaptor"
-            className="hidden h-5 max-w-[120px] object-contain opacity-75 sm:block lg:mt-7 lg:block lg:max-w-[150px]"
+            src="/brand/logos/BlackRaptorStudio_LogotipoCompleto_FundoTransparente_8000px_v01.png"
+            alt="BlackRaptor Studio"
+            className="mx-auto hidden h-auto w-full max-w-[190px] object-contain opacity-95 sm:block lg:mt-6 lg:max-w-[205px]"
           />
         </div>
 
