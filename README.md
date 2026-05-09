@@ -13,6 +13,14 @@ npm run dev
 
 Depois, abra o endereço local exibido pelo Vite.
 
+No Windows, para abrir direto no navegador externo, use:
+
+```bat
+abrir-zapvault.cmd
+```
+
+Nao abra o `index.html` por duplo clique. Ele e a entrada de desenvolvimento do Vite e precisa ser servido por `npm run dev` ou `npm run dev:open`.
+
 ## Documentação
 
 - [docs/README.md](docs/README.md)

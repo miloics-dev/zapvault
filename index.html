@@ -21,21 +21,31 @@
       </div>
     </div>
     <script>
+      window.__zapvaultOpenedAsFile = window.location.protocol === "file:";
+
       window.__zapvaultBootFailed = function (reason) {
         var title = document.getElementById("zapvault-boot-title");
         var message = document.getElementById("zapvault-boot-message");
         var error = document.getElementById("zapvault-boot-error");
+        var openedAsFile = window.__zapvaultOpenedAsFile;
 
-        if (title) title.textContent = "Falha ao carregar o app";
+        if (title) title.textContent = openedAsFile ? "Abra pelo servidor local" : "Falha ao carregar o app";
         if (message) {
-          message.textContent =
-            "O HTML carregou, mas o modulo JavaScript principal nao montou. Esta mensagem mostra o erro real para correcao.";
+          message.textContent = openedAsFile
+            ? "Este index.html e a entrada de desenvolvimento do Vite. Para usar no navegador externo, execute abrir-zapvault.cmd ou npm.cmd run dev:open."
+            : "O HTML carregou, mas o modulo JavaScript principal nao montou. Esta mensagem mostra o erro real para correcao.";
         }
         if (error) {
           error.style.display = "block";
           error.textContent = reason && reason.stack ? reason.stack : String(reason || "Erro desconhecido no bootstrap.");
         }
       };
+
+      if (window.__zapvaultOpenedAsFile) {
+        window.__zapvaultBootFailed(
+          "Modo detectado: file://\n\nO navegador nao compila TypeScript/React direto do index.html.\nUse abrir-zapvault.cmd ou rode npm.cmd run dev:open e acesse http://127.0.0.1:5173.",
+        );
+      }
 
       window.addEventListener("error", function (event) {
         window.__zapvaultBootFailed(event.error || event.message);
@@ -46,7 +56,7 @@
       });
 
       window.setTimeout(function () {
-        if (document.documentElement.dataset.zapvaultReady !== "true") {
+        if (document.documentElement.dataset.zapvaultReady !== "true" && !window.__zapvaultOpenedAsFile) {
           window.__zapvaultBootFailed("Timeout: main.tsx nao confirmou montagem do React em 6 segundos.");
         }
       }, 6000);
