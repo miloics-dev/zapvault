@@ -42,3 +42,7 @@ Nao abra o `index.html` por duplo clique. Ele e a entrada de desenvolvimento do 
 ## Aviso
 
 ZAPVault nao faz scraping, nao acessa WhatsApp Web, nao acessa banco interno de celular e nao tenta burlar criptografia. O fluxo correto e importacao manual de arquivos exportados pelo proprio usuario.
+
+## Licenca
+
+Todos os direitos reservados. O codigo esta disponivel publicamente apenas para consulta; nenhuma permissao de uso, copia, modificacao ou distribuicao e concedida. Veja [LICENSE](LICENSE).
