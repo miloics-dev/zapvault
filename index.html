@@ -8,15 +8,135 @@
       content="ZAPVault, cofre digital local-first para conversas exportadas oficialmente do WhatsApp."
     />
     <title>ZAPVault | BlackRaptor Studio</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      #root {
+        min-height: 100vh;
+        background: #05070a;
+        color: #eaf7ea;
+        display: grid;
+        place-items: center;
+        font-family: Inter, system-ui, sans-serif;
+        padding: 24px;
+      }
+      #zapvault-boot-card {
+        max-width: 560px;
+        border: 1px solid rgba(98, 236, 77, 0.28);
+        background: #0b1118;
+        border-radius: 8px;
+        padding: 24px;
+        box-shadow: 0 0 28px rgba(98, 236, 77, 0.14);
+      }
+      #zapvault-boot-card > p:first-child {
+        margin: 0 0 8px;
+        color: #62ec4d;
+        font:
+          600 12px Consolas,
+          monospace;
+        text-transform: uppercase;
+      }
+      #zapvault-boot-title {
+        margin: 0;
+        font-size: 28px;
+        line-height: 1.1;
+      }
+      #zapvault-boot-message {
+        margin: 12px 0 0;
+        color: #aab7aa;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      #zapvault-boot-error {
+        display: none;
+        margin: 16px 0 0;
+        max-height: 220px;
+        overflow: auto;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: #05070a;
+        border-radius: 6px;
+        padding: 12px;
+        color: #fca5a5;
+        font:
+          12px / 1.5 Consolas,
+          monospace;
+        white-space: pre-wrap;
+      }
+    </style>
   </head>
   <body>
     <div id="root">
-      <div style="min-height:100vh;background:#05070A;color:#EAF7EA;display:grid;place-items:center;font-family:Inter,system-ui,sans-serif;padding:24px;">
-        <div id="zapvault-boot-card" style="max-width:560px;border:1px solid rgba(98,236,77,.28);background:#0B1118;border-radius:8px;padding:24px;box-shadow:0 0 28px rgba(98,236,77,.14);">
-          <p style="margin:0 0 8px;color:#62EC4D;font:600 12px Consolas,monospace;text-transform:uppercase;">ZAPVault</p>
-          <h1 id="zapvault-boot-title" style="margin:0;font-size:28px;line-height:1.1;">Carregando cofre digital</h1>
-          <p id="zapvault-boot-message" style="margin:12px 0 0;color:#AAB7AA;font-size:14px;line-height:1.6;">Inicializando a interface segura do ZAPVault.</p>
-          <pre id="zapvault-boot-error" style="display:none;margin:16px 0 0;max-height:220px;overflow:auto;border:1px solid rgba(255,255,255,.12);background:#05070A;border-radius:6px;padding:12px;color:#FCA5A5;font:12px/1.5 Consolas,monospace;white-space:pre-wrap;"></pre>
+      <div
+        style="
+          min-height: 100vh;
+          background: #05070a;
+          color: #eaf7ea;
+          display: grid;
+          place-items: center;
+          font-family: Inter, system-ui, sans-serif;
+          padding: 24px;
+        "
+      >
+        <div
+          id="zapvault-boot-card"
+          style="
+            max-width: 560px;
+            border: 1px solid rgba(98, 236, 77, 0.28);
+            background: #0b1118;
+            border-radius: 8px;
+            padding: 24px;
+            box-shadow: 0 0 28px rgba(98, 236, 77, 0.14);
+          "
+        >
+          <p
+            style="
+              margin: 0 0 8px;
+              color: #62ec4d;
+              font:
+                600 12px Consolas,
+                monospace;
+              text-transform: uppercase;
+            "
+          >
+            ZAPVault
+          </p>
+          <h1
+            id="zapvault-boot-title"
+            style="margin: 0; font-size: 28px; line-height: 1.1"
+          >
+            Carregando cofre digital
+          </h1>
+          <p
+            id="zapvault-boot-message"
+            style="
+              margin: 12px 0 0;
+              color: #aab7aa;
+              font-size: 14px;
+              line-height: 1.6;
+            "
+          >
+            Inicializando a interface segura do ZAPVault.
+          </p>
+          <pre
+            id="zapvault-boot-error"
+            style="
+              display: none;
+              margin: 16px 0 0;
+              max-height: 220px;
+              overflow: auto;
+              border: 1px solid rgba(255, 255, 255, 0.12);
+              background: #05070a;
+              border-radius: 6px;
+              padding: 12px;
+              color: #fca5a5;
+              font:
+                12px/1.5 Consolas,
+                monospace;
+              white-space: pre-wrap;
+            "
+          ></pre>
         </div>
       </div>
     </div>
@@ -29,7 +149,10 @@
         var error = document.getElementById("zapvault-boot-error");
         var openedAsFile = window.__zapvaultOpenedAsFile;
 
-        if (title) title.textContent = openedAsFile ? "Abra pelo servidor local" : "Falha ao carregar o app";
+        if (title)
+          title.textContent = openedAsFile
+            ? "Abra pelo servidor local"
+            : "Falha ao carregar o app";
         if (message) {
           message.textContent = openedAsFile
             ? "Este index.html e a entrada de desenvolvimento do Vite. Para usar no navegador externo, execute abrir-zapvault.cmd ou npm.cmd run dev:open."
@@ -37,7 +160,10 @@
         }
         if (error) {
           error.style.display = "block";
-          error.textContent = reason && reason.stack ? reason.stack : String(reason || "Erro desconhecido no bootstrap.");
+          error.textContent =
+            reason && reason.stack
+              ? reason.stack
+              : String(reason || "Erro desconhecido no bootstrap.");
         }
       };
 
@@ -56,8 +182,13 @@
       });
 
       window.setTimeout(function () {
-        if (document.documentElement.dataset.zapvaultReady !== "true" && !window.__zapvaultOpenedAsFile) {
-          window.__zapvaultBootFailed("Timeout: main.tsx nao confirmou montagem do React em 6 segundos.");
+        if (
+          document.documentElement.dataset.zapvaultReady !== "true" &&
+          !window.__zapvaultOpenedAsFile
+        ) {
+          window.__zapvaultBootFailed(
+            "Timeout: main.tsx nao confirmou montagem do React em 6 segundos.",
+          );
         }
       }, 6000);
     </script>
